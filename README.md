@@ -10,17 +10,17 @@ Página de links da bio da **Casa 3D — Espaço Maker** (Governador Valadares, 
 
 O mascote oficial da Casa 3D é o **BERIGUDIGO**, um ornitorrinco laranja. Use sempre esse nome em conteúdo, site, vídeos, jogos e briefs. Não use "Patocrinco" nem "Ornito".
 
-É o Berigudigo que aparece no vídeo de largura total antes do mapa (`berigudigo.mp4`) e no ícone do botão Visitas Mediadas.
+É o Berigudigo que aparece no banner de Natal antes do mapa e no ícone do botão Visitas Mediadas.
 
 ## Arquivos
 
 | Arquivo | O que é |
 |---|---|
 | `index.html` | A página inteira: HTML, CSS e JS num arquivo só, sem build. |
-| `berigudigo.mp4` | Vídeo do Berigudigo (0,55 MB, sem faixa de áudio), em loop, na largura toda. |
+| `natal-berigudigo-2026-v2.webp` | A mesma arte da hero de Natal do site principal, no banner antes do mapa. |
 | `icons/*.webp` | Ícones 3D dos botões, 132 px (3× o tamanho exibido de 44 px), 8–13 KB cada. |
 
-Ícones por botão: Inscrição Feira Maker → `feira-maker.webp`, Filamentos & Resinas → `filamentos.webp`, Encomendas 3D → `encomendas.webp`, Impressoras 3D → `impressoras.webp`, Treinamentos & Suporte → `treinamentos.webp`, Visitas Mediadas → `berigudigo.webp`, Outros → `outros.webp`. O Black Friday usa um ícone desenhado em código (etiqueta).
+Ícones por botão: Feira Maker → `feira-maker.webp`, Filamentos & Resinas → `filamentos.webp`, Encomendas 3D → `encomendas.webp`, Impressoras 3D → `impressoras.webp`, Treinamentos & Suporte → `treinamentos.webp`, Visitas Mediadas → `berigudigo.webp`, Outros → `outros.webp`.
 
 ## Identidade visual
 
@@ -33,15 +33,15 @@ Segue a ID oficial em https://casa3d.online/identidade-visual.
 
 ## Botões e para onde vão
 
-O roteamento fica no `<script>` do fim do `index.html`, nas constantes `ATENDIMENTO` e `SETORES`. Essa é a única fonte da verdade: para mudar quem atende o quê, edite só ali.
+O roteamento fica no `<script>` do fim do `index.html`, nas constantes `WHATSAPP_CASA3D` e `SETORES`. O mesmo WhatsApp oficial recebe todos os assuntos, com uma mensagem própria para cada botão.
 
 | Botão | Destino |
 |---|---|
-| Black Friday (destaque, borda laranja) | WhatsApp (33) 3082-3168, com a mensagem "Vim das redes sociais e quero comprar na Casa 3D" |
-| Inscrição Feira Maker (destaque, borda verde) | https://casa3d.online/eventos/feira-maker-natal-solidario-2026#inscricao |
-| Filamentos & Resinas, Impressoras 3D, Outros | WhatsApp (33) 8465-3046 |
+| Noite Gamer Awards | Ingressos na Sympla |
+| Feira Maker de Natal (destaque, borda verde) | https://casa3d.online/eventos/feira-maker-natal-solidario-2026 |
+| Filamentos & Resinas, Impressoras 3D, Outros | WhatsApp oficial (33) 3082-3168, com assunto específico |
 | Encomendas 3D | WhatsApp oficial (33) 3082-3168, com pedido de orçamento |
-| Treinamentos & Suporte | WhatsApp (33) 8412-1784 |
+| Treinamentos & Suporte | WhatsApp oficial (33) 3082-3168, com assunto específico |
 | Visitas Mediadas (contorno, institucional) | https://casa3d.online/visitas-mediadas |
 | Rodapé | WhatsApp (33) 3082-3168, contatocasa3d@casa3d.online e Política de uso de dados (casa3d.online/privacidade) |
 | Links do topo | Site, Loja Maker, Blog, Podcast |
@@ -53,7 +53,7 @@ A mensagem de cada setor começa com "Olá Casa3D! Vim do Instagram e…". Para 
 - Outras opções: `google`, `site`, `tiktok`
 - Sem parâmetro → Instagram
 
-Os botões de destaque (`.btn.evento`) são para campanhas temporárias, como Black Friday e a inscrição da Feira Maker. Quando a campanha acabar, troque o rótulo e o link ou remova o bloco.
+Os botões de destaque (`.btn.evento`) são para eventos temporários. Quando um evento acabar, troque o rótulo e o link ou remova o bloco. O banner de Natal leva à seção de cores de Natal do site principal.
 
 ## Análises (Vercel Web Analytics, plano grátis)
 
@@ -63,7 +63,7 @@ Para ver as análises:
 
 1. Abra vercel.com, entre no projeto **casa3d-links** e clique em **Analytics**.
 2. No topo estão os visitantes e as visualizações.
-3. **Pages** mostra os cliques. Cada clique é registrado como uma página virtual `/clique/<botão>`, por exemplo `/clique/black-friday` ou `/clique/encomendas-3d`.
+3. **Pages** mostra os cliques. Cada clique é registrado como uma página virtual `/clique/<botão>`, por exemplo `/clique/feira-maker-de-natal` ou `/clique/encomendas-3d`.
 4. **Referrers** e **UTM Parameters** mostram de onde as pessoas vieram.
 
 Use estes endereços **nos canais de divulgação** para atribuir a entrada corretamente no GA4:
@@ -84,5 +84,5 @@ No GA4, o Instagram aparece em select_content com item_id=instagram para o botao
 ## Acessibilidade e desempenho
 
 - Áreas de toque de pelo menos 44 px e foco visível no teclado.
-- O vídeo fica parado para quem ativou "reduzir movimento" no sistema.
-- Vídeo de 0,55 MB sem faixa de áudio; ícones em WebP de poucos KB; o mapa só carrega quando chega perto da tela (`loading="lazy"`).
+- O banner de Natal é uma imagem estática; os movimentos de hover são desativados para quem ativou "reduzir movimento" no sistema.
+- Banner e ícones em WebP; o mapa só carrega quando chega perto da tela (`loading="lazy"`).

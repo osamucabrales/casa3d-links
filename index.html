@@ -16,7 +16,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Inter:opsz,wght@14..32,400..700&display=swap">
 <style>
 /* Visual único e escuro: fundo sólido no Preto Casa (ID oficial casa3d.online/identidade-visual).
-   Ordem da página: logo → botões (campanhas → setores) → links → vídeo do Berigudigo (largura total) → mapa → rodapé.
+   Ordem da página: logo → botões (eventos → setores) → links → Natal Maker → mapa → rodapé.
    Contraste: botões com texto branco usam tons "fundo" da marca (laranja-fundo 4.3:1, azul-fundo 4.8:1) para passar no WCAG AA. */
 :root{
   --preto:#111211; --branco:#F9F9F6;
@@ -66,7 +66,6 @@ nav.links{width:100%;display:flex;flex-direction:column;gap:14px}
 .btn.outros{--b:var(--branco);--t:var(--preto)}
 /* Campanhas: mesmo componente, um nível acima — mais alto, com linha de apoio */
 .btn.evento{--b:var(--preto);min-height:72px;border:2px solid var(--c)}
-.btn.evento.bf{--c:#8fc3ff;--t:var(--laranja)}
 .btn.evento.gamer{--c:var(--azul-fundo);--t:#8fc3ff}
 .btn.evento.natal{--c:var(--verde);--t:var(--verde)}
 .btn.evento .lbl{font-family:var(--f-display);font-weight:700;font-size:clamp(15px,4.3vw,18px);letter-spacing:.04em;text-transform:uppercase}
@@ -81,13 +80,18 @@ nav.links{width:100%;display:flex;flex-direction:column;gap:14px}
 .mini a{text-decoration:none;color:var(--muted);display:inline-flex;align-items:center;min-height:44px;padding-inline:4px;letter-spacing:-.006em;background:linear-gradient(var(--laranja),var(--laranja)) no-repeat 50% 78%/0 1.5px;transition:background-size .2s ease,color .15s}
 .mini a:hover{color:var(--fg);background-size:calc(100% - 8px) 1.5px}
 
-/* Vídeo da campanha: largura total do site em qualquer tela, 16:9 inteiro (object-fit: contain).
-   As bordas de cima e de baixo se fundem no Preto Casa por um degradê sobreposto. */
-.berigudigo{position:relative;width:100%;aspect-ratio:16/9;background:#0d0d0c;overflow:hidden}
-.berigudigo video{display:block;width:100%;height:100%;object-fit:contain}
-.berigudigo::before,.berigudigo::after{content:"";position:absolute;left:0;right:0;height:12%;pointer-events:none}
-.berigudigo::before{top:0;background:linear-gradient(var(--bg),transparent)}
-.berigudigo::after{bottom:0;background:linear-gradient(transparent,var(--bg))}
+/* A mesma arte da hero do site, com texto legível e uma ação clara em qualquer tela. */
+.natal-feature{position:relative;width:min(960px,calc(100% - 32px));min-height:430px;margin:8px auto 48px;overflow:hidden;border:1px solid #6a2d18;border-radius:18px;background:#260d08;display:flex;align-items:center}
+.natal-feature-media{position:absolute;inset:0}
+.natal-feature-media::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(25,8,5,.75),rgba(25,8,5,.15) 74%)}
+.natal-feature-media img{display:block;width:100%;height:100%;object-fit:cover;object-position:center}
+.natal-feature-copy{position:relative;z-index:1;max-width:55%;padding:40px 48px}
+.natal-feature-copy .eyebrow{color:#ffad74}
+.natal-feature h2{font:700 clamp(34px,4.5vw,58px)/1.02 var(--f-display);letter-spacing:-.04em;margin:0 0 16px;text-wrap:balance}
+.natal-feature h2 em{font-style:normal;color:#ff8b45}
+.natal-feature-copy>p:not(.eyebrow){margin:0 0 25px;max-width:340px;font-size:16px;color:#fff3eb}
+.natal-feature-link{display:inline-flex;align-items:center;justify-content:center;gap:14px;min-height:48px;padding:0 20px;border-radius:10px;background:var(--laranja);color:var(--preto);font-weight:700;text-decoration:none;transition:background .16s ease,transform .16s ease}
+.natal-feature-link:hover{background:#ff944f;transform:translateY(-2px)}
 
 /* Mapa: endereço da Casa 3D antes do rodapé */
 .mapa{padding-inline:16px;padding-block:40px 48px;display:flex;justify-content:center}
@@ -138,8 +142,9 @@ footer{background:var(--foot-bg);color:var(--branco);padding-inline:16px;padding
 .privacy-reopen{border:0;background:none;color:var(--muted);padding:0;text-decoration:underline;cursor:pointer;font:inherit}
 
 @media (max-width:700px){.mapa-in{grid-template-columns:1fr}.mapa-frame{aspect-ratio:4/3}}
+@media (max-width:760px){.natal-feature{display:block;min-height:0;margin-bottom:40px}.natal-feature-media{position:relative;aspect-ratio:16/9}.natal-feature-media::after{display:none}.natal-feature-copy{max-width:none;padding:24px}.natal-feature h2{font-size:36px}}
 @media (max-width:600px){.fwrap{grid-template-columns:1fr}.wordmark .name{font-size:44px}}
-@media (prefers-reduced-motion:reduce){.btn,.social a,.mini a{transition:none}.btn:hover{transform:none}}
+@media (prefers-reduced-motion:reduce){.btn,.social a,.mini a,.natal-feature-link{transition:none}.btn:hover,.natal-feature-link:hover{transform:none}}
 </style>
 <script>
   window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
@@ -163,17 +168,13 @@ footer{background:var(--foot-bg);color:var(--branco);padding-inline:16px;padding
     </header>
 
     <nav class="links" aria-label="Fale com a Casa 3D">
-      <a class="btn evento bf" href="https://casa3d.online/cyber-monday#cyber-monday-ofertas">
-        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><path d="M7.5 7.5h.01"/></svg>
-        <span class="txt"><span class="lbl">Cyber Monday</span><span class="sub">Confira as ofertas da Casa 3D</span></span>
-      </a>
       <a class="btn evento gamer" href="https://www.sympla.com.br/evento/noite-gamer-casa-3d-the-game-awards-2026/3630768">
         <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.7 8h10.6a3.5 3.5 0 0 1 3.4 2.7l1.2 5.3a2.4 2.4 0 0 1-4 2.3l-2.2-2H8.3l-2.2 2a2.4 2.4 0 0 1-4-2.3l1.2-5.3A3.5 3.5 0 0 1 6.7 8Z"/><path d="M7 12h4M9 10v4M16 11h.01M18 13h.01"/></svg>
         <span class="txt"><span class="lbl">Noite Gamer Awards</span><span class="sub">Garanta seu ingresso</span></span>
       </a>
-      <a class="btn evento natal" href="https://casa3d.online/eventos/feira-maker-natal-solidario-2026#inscricao">
+      <a class="btn evento natal" href="https://casa3d.online/eventos/feira-maker-natal-solidario-2026">
         <img class="ic3d" src="icons/feira-maker.webp" alt="" width="44" height="44" loading="eager" decoding="async">
-        <span class="txt"><span class="lbl">Inscrição Feira Maker</span><span class="sub">Natal Solidário · até 05/12</span></span>
+        <span class="txt"><span class="lbl">Feira Maker de Natal</span><span class="sub">Natal Solidário · 19/12 · entrada gratuita</span></span>
       </a>
       <a class="btn impressoras" href="#">
         <img class="ic3d" src="icons/impressoras.webp" alt="" width="44" height="44" decoding="async">
@@ -206,10 +207,14 @@ footer{background:var(--foot-bg);color:var(--branco);padding-inline:16px;padding
   </div>
 </main>
 
-<section class="berigudigo" aria-label="Vídeo da campanha Cyber Monday Casa 3D">
-  <video autoplay muted loop playsinline preload="auto" disablepictureinpicture aria-hidden="true">
-    <source src="cyber-monday-hero-2026.mp4" type="video/mp4">
-  </video>
+<section class="natal-feature" aria-labelledby="natal-feature-title">
+  <div class="natal-feature-media"><img src="natal-berigudigo-2026-v2.webp" alt="Berigudigo prepara a árvore de Natal com objetos impressos em 3D" width="1672" height="941" loading="lazy" decoding="async"></div>
+  <div class="natal-feature-copy">
+    <p class="eyebrow">Casa 3D / Natal Maker</p>
+    <h2 id="natal-feature-title">O Natal ganha <em>novas camadas.</em></h2>
+    <p>Ideias, cores e encontros para criar um Natal cheio de possibilidades.</p>
+    <a class="natal-feature-link" href="https://casa3d.online/#home-natal-cores">Ver cores de Natal <span aria-hidden="true">↗</span></a>
+  </div>
 </section>
 
 <section class="mapa" aria-labelledby="mapa-titulo">
@@ -337,30 +342,14 @@ footer{background:var(--foot-bg);color:var(--branco);padding-inline:16px;padding
     window.gtag?.('event', 'select_content', params);
   }, true);
 })();
-/* Vídeo do Berigudigo: sem som (muted) e parado para quem pede menos movimento no sistema */
-(() => {
-  const v = document.querySelector(".berigudigo video");
-  if (!v) return;
-  v.muted = true;
-  const calmo = matchMedia("(prefers-reduced-motion: reduce)");
-  const aplicar = () => calmo.matches ? v.pause() : v.play().catch(() => {});
-  aplicar(); calmo.addEventListener?.("change", aplicar);
-})();
-/* ===== ROTEAMENTO DE ATENDIMENTO — única fonte da verdade =====
-   Cada botão leva o cliente direto ao WhatsApp de quem atende aquela demanda,
-   com uma mensagem que já diz o setor (em negrito) e pede o detalhe que a vendedora precisa.
-   Mudou quem atende o quê? Edite só ATENDIMENTO e SETORES. */
-const ATENDIMENTO = {
-  loja:     "553384653046", // (33) 8465-3046 — Filamentos & Resinas, Impressoras 3D, Outros
-  projetos: "553384121784", // (33) 8412-1784 — Encomendas 3D, Treinamentos & Suporte
-  geral:    "553330823168", // (33) 3082-3168 — rodapé
-};
+/* Um WhatsApp oficial, com uma mensagem própria para cada assunto. */
+const WHATSAPP_CASA3D = "553330823168";
 const SETORES = {             // chave = classe do botão
-  filamentos:   { para: "loja",     msg: "quero comprar *Filamentos & Resinas*. Material e cor:" },
-  impressoras:  { para: "loja",     msg: "tenho interesse em *Impressoras 3D*. Vou usar para:" },
-  outros:       { para: "loja",     msg: "gostaria de informações sobre:" },
-  encomendas:   { para: "geral", msg: "gostaria de solicitar um *orçamento de impressão 3D*. O que eu quero imprimir:" },
-  treinamentos: { para: "projetos", msg: "preciso de *Treinamento ou Suporte*. Assunto:" },
+  filamentos:   { msg: "quero comprar *Filamentos & Resinas*. Material e cor:" },
+  impressoras:  { msg: "tenho interesse em *Impressoras 3D*. Vou usar para:" },
+  outros:       { msg: "gostaria de informações sobre:" },
+  encomendas:   { msg: "gostaria de solicitar um *orçamento de impressão 3D*. O que eu quero imprimir:" },
+  treinamentos: { msg: "preciso de *Treinamento ou Suporte*. Assunto:" },
 };
 /* Origem do contato, para medir de onde vem cada cliente (inclusive anúncios):
    links.casa3d.online/?origem=anuncio → "Vim do anúncio". Sem parâmetro → Instagram (link da bio). */
@@ -375,11 +364,11 @@ const abertura = "Olá Casa3D! Vim " + origem + " e ";
 document.querySelectorAll("nav.links .btn").forEach(a => {
   const setor = Object.keys(SETORES).find(k => a.classList.contains(k));
   if (!setor) return;
-  const { para, msg } = SETORES[setor];
-  a.href = wa(ATENDIMENTO[para], abertura + msg + " ");
+  const { msg } = SETORES[setor];
+  a.href = wa(WHATSAPP_CASA3D, abertura + msg + " ");
 });
 document.querySelectorAll("[data-whatsapp]").forEach(a => {
-  a.href = wa(ATENDIMENTO[a.dataset.whatsapp], abertura + "gostaria de informações!");
+  a.href = wa(WHATSAPP_CASA3D, abertura + "gostaria de informações!");
 });
 
 const slug = (t) => t.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/&/g, "e").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
