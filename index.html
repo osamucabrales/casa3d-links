@@ -62,12 +62,12 @@ nav.links{width:100%;display:flex;flex-direction:column;gap:14px}
 .btn.filamentos{--b:var(--laranja);--t:var(--preto)}
 .btn.encomendas{--b:var(--laranja-fundo);--t:var(--branco)}
 .btn.impressoras{--b:var(--verde);--t:var(--preto)}
-.btn.treinamentos{--b:var(--azul-fundo);--t:#fff}
-.btn.visitas{--b:transparent;--t:var(--fg);border:2px solid var(--fg);padding-block:8px}
+.btn.educativo{--b:var(--azul-fundo);--t:#fff}
 .btn.outros{--b:var(--branco);--t:var(--preto)}
-/* Campanhas (Black Friday, inscrições): mesmo componente, um nível acima — mais alto, com linha de apoio */
+/* Campanhas: mesmo componente, um nível acima — mais alto, com linha de apoio */
 .btn.evento{--b:var(--preto);min-height:72px;border:2px solid var(--c)}
-.btn.evento.bf{--c:var(--laranja);--t:var(--laranja)}
+.btn.evento.bf{--c:#8fc3ff;--t:var(--laranja)}
+.btn.evento.gamer{--c:var(--azul-fundo);--t:#8fc3ff}
 .btn.evento.natal{--c:var(--verde);--t:var(--verde)}
 .btn.evento .lbl{font-family:var(--f-display);font-weight:700;font-size:clamp(15px,4.3vw,18px);letter-spacing:.04em;text-transform:uppercase}
 .btn.evento .txt{padding-right:12px}
@@ -81,7 +81,7 @@ nav.links{width:100%;display:flex;flex-direction:column;gap:14px}
 .mini a{text-decoration:none;color:var(--muted);display:inline-flex;align-items:center;min-height:44px;padding-inline:4px;letter-spacing:-.006em;background:linear-gradient(var(--laranja),var(--laranja)) no-repeat 50% 78%/0 1.5px;transition:background-size .2s ease,color .15s}
 .mini a:hover{color:var(--fg);background-size:calc(100% - 8px) 1.5px}
 
-/* Vídeo do Berigudigo: largura total do site em qualquer tela, 16:9 inteiro (object-fit: contain) — nunca corta o mascote.
+/* Vídeo da campanha: largura total do site em qualquer tela, 16:9 inteiro (object-fit: contain).
    As bordas de cima e de baixo se fundem no Preto Casa por um degradê sobreposto. */
 .berigudigo{position:relative;width:100%;aspect-ratio:16/9;background:#0d0d0c;overflow:hidden}
 .berigudigo video{display:block;width:100%;height:100%;object-fit:contain}
@@ -163,13 +163,21 @@ footer{background:var(--foot-bg);color:var(--branco);padding-inline:16px;padding
     </header>
 
     <nav class="links" aria-label="Fale com a Casa 3D">
-      <a class="btn evento bf" href="https://wa.me/553330823168?text=Vim%20das%20redes%20sociais%20e%20quero%20comprar%20na%20Casa%203D">
+      <a class="btn evento bf" href="https://casa3d.online/cyber-monday#cyber-monday-ofertas">
         <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><path d="M7.5 7.5h.01"/></svg>
-        <span class="txt"><span class="lbl">Black Friday</span><span class="sub">Ofertas pelo WhatsApp</span></span>
+        <span class="txt"><span class="lbl">Cyber Monday</span><span class="sub">Confira as ofertas da Casa 3D</span></span>
+      </a>
+      <a class="btn evento gamer" href="https://www.sympla.com.br/evento/noite-gamer-casa-3d-the-game-awards-2026/3630768">
+        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.7 8h10.6a3.5 3.5 0 0 1 3.4 2.7l1.2 5.3a2.4 2.4 0 0 1-4 2.3l-2.2-2H8.3l-2.2 2a2.4 2.4 0 0 1-4-2.3l1.2-5.3A3.5 3.5 0 0 1 6.7 8Z"/><path d="M7 12h4M9 10v4M16 11h.01M18 13h.01"/></svg>
+        <span class="txt"><span class="lbl">Noite Gamer Awards</span><span class="sub">Garanta seu ingresso</span></span>
       </a>
       <a class="btn evento natal" href="https://casa3d.online/eventos/feira-maker-natal-solidario-2026#inscricao">
         <img class="ic3d" src="icons/feira-maker.webp" alt="" width="44" height="44" loading="eager" decoding="async">
         <span class="txt"><span class="lbl">Inscrição Feira Maker</span><span class="sub">Natal Solidário · até 05/12</span></span>
+      </a>
+      <a class="btn impressoras" href="#">
+        <img class="ic3d" src="icons/impressoras.webp" alt="" width="44" height="44" decoding="async">
+        <span class="lbl">Impressoras 3D</span>
       </a>
       <a class="btn filamentos" href="#">
         <img class="ic3d" src="icons/filamentos.webp" alt="" width="44" height="44" decoding="async">
@@ -179,17 +187,9 @@ footer{background:var(--foot-bg);color:var(--branco);padding-inline:16px;padding
         <img class="ic3d" src="icons/encomendas.webp" alt="" width="44" height="44" decoding="async">
         <span class="lbl">Encomendas 3D</span>
       </a>
-      <a class="btn impressoras" href="#">
-        <img class="ic3d" src="icons/impressoras.webp" alt="" width="44" height="44" decoding="async">
-        <span class="lbl">Impressoras 3D</span>
-      </a>
-      <a class="btn treinamentos" href="#">
+      <a class="btn educativo" href="https://casa3d.online/visitas-mediadas">
         <img class="ic3d" src="icons/treinamentos.webp" alt="" width="44" height="44" decoding="async">
-        <span class="lbl">Treinamentos &amp; Suporte</span>
-      </a>
-      <a class="btn visitas" href="https://casa3d.online/visitas-mediadas">
-        <img class="ic3d" src="icons/berigudigo.webp" alt="" width="44" height="44" decoding="async">
-        <span class="lbl">Visitas Mediadas</span>
+        <span class="lbl">Educativo</span>
       </a>
       <a class="btn outros" href="#">
         <img class="ic3d" src="icons/outros.webp" alt="" width="44" height="44" decoding="async">
@@ -206,9 +206,9 @@ footer{background:var(--foot-bg);color:var(--branco);padding-inline:16px;padding
   </div>
 </main>
 
-<section class="berigudigo" aria-label="Berigudigo, o mascote da Casa 3D">
+<section class="berigudigo" aria-label="Vídeo da campanha Cyber Monday Casa 3D">
   <video autoplay muted loop playsinline preload="auto" disablepictureinpicture aria-hidden="true">
-    <source src="berigudigo.mp4" type="video/mp4">
+    <source src="cyber-monday-hero-2026.mp4" type="video/mp4">
   </video>
 </section>
 
