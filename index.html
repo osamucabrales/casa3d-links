@@ -59,6 +59,8 @@ nav.links{width:100%;display:flex;flex-direction:column;gap:14px}
 .btn .lbl{flex:1;text-align:center;padding-right:30px}
 .btn:hover{transform:translateY(-3px);box-shadow:0 6px 0 var(--layer),0 10px 0 color-mix(in srgb,var(--layer) 45%,transparent)}
 .btn:active{transform:translateY(1px);box-shadow:0 1px 0 var(--layer)}
+.btn.atendimento{--b:var(--branco);--t:var(--preto);border:2px solid #25d366}
+.btn.atendimento + .btn.evento{margin-top:6px}
 .btn.filamentos{--b:var(--laranja);--t:var(--preto)}
 .btn.encomendas{--b:var(--laranja-fundo);--t:var(--branco)}
 .btn.impressoras{--b:var(--verde);--t:var(--preto)}
@@ -168,6 +170,10 @@ footer{background:var(--foot-bg);color:var(--branco);padding-inline:16px;padding
     </header>
 
     <nav class="links" aria-label="Fale com a Casa 3D">
+      <a class="btn atendimento" href="https://wa.me/5533991029980?text=Ol%C3%A1%20Casa3D%21%20Vim%20do%20Instagram%20e%20gostaria%20de%20atendimento.">
+        <img class="ic3d" src="icons/atendimento.png" alt="" width="44" height="44" loading="eager" decoding="async">
+        <span class="lbl">Atendimento</span>
+      </a>
       <a class="btn evento gamer" href="https://www.sympla.com.br/evento/noite-gamer-casa-3d-the-game-awards-2026/3630768">
         <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.7 8h10.6a3.5 3.5 0 0 1 3.4 2.7l1.2 5.3a2.4 2.4 0 0 1-4 2.3l-2.2-2H8.3l-2.2 2a2.4 2.4 0 0 1-4-2.3l1.2-5.3A3.5 3.5 0 0 1 6.7 8Z"/><path d="M7 12h4M9 10v4M16 11h.01M18 13h.01"/></svg>
         <span class="txt"><span class="lbl">Noite Gamer Awards</span><span class="sub">Garanta seu ingresso</span></span>
@@ -184,7 +190,7 @@ footer{background:var(--foot-bg);color:var(--branco);padding-inline:16px;padding
         <img class="ic3d" src="icons/filamentos.webp" alt="" width="44" height="44" decoding="async">
         <span class="lbl">Filamentos &amp; Resinas</span>
       </a>
-      <a class="btn encomendas" href="https://wa.me/553330823168?text=Ol%C3%A1%20Casa3D%21%20Vim%20do%20Instagram%20e%20gostaria%20de%20solicitar%20um%20%2Aor%C3%A7amento%20de%20impress%C3%A3o%203D%2A.%20O%20que%20eu%20quero%20imprimir%3A%20">
+      <a class="btn encomendas" href="https://wa.me/5533991029980?text=Ol%C3%A1%20Casa3D%21%20Vim%20do%20Instagram%20e%20gostaria%20de%20solicitar%20um%20%2Aor%C3%A7amento%20de%20impress%C3%A3o%203D%2A.%20O%20que%20eu%20quero%20imprimir%3A%20">
         <img class="ic3d" src="icons/encomendas.webp" alt="" width="44" height="44" decoding="async">
         <span class="lbl">Encomendas 3D</span>
       </a>
@@ -249,7 +255,7 @@ footer{background:var(--foot-bg);color:var(--branco);padding-inline:16px;padding
     <div>
       <p class="eyebrow">Fale com a gente</p>
       <ul class="contact">
-        <li><a class="num wa" data-whatsapp="geral" href="https://wa.me/553330823168" aria-label="WhatsApp (33) 3082-3168"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 0 1-11.6 7.1L4 20.2l1.1-4.2A8 8 0 1 1 20 12z"/><path d="M9 8.6c0 3.3 3 6.4 6.4 6.4l.9-1.6-1.9-.9-.9.8a5 5 0 0 1-2.8-2.8l.8-.9-.9-1.9z" fill="currentColor" stroke="none"/></svg>(33) 3082-3168</a></li>
+        <li><a class="num wa" data-whatsapp="geral" href="https://wa.me/5533991029980" aria-label="WhatsApp (33) 99102-9980"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 0 1-11.6 7.1L4 20.2l1.1-4.2A8 8 0 1 1 20 12z"/><path d="M9 8.6c0 3.3 3 6.4 6.4 6.4l.9-1.6-1.9-.9-.9.8a5 5 0 0 1-2.8-2.8l.8-.9-.9-1.9z" fill="currentColor" stroke="none"/></svg>(33) 99102-9980</a></li>
         <li><span class="mail"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6.5 8.5 6.5 8.5-6.5"/></svg><span>contatocasa3d@casa3d.online</span></span></li>
         <li><a class="priv" href="https://casa3d.online/privacidade"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4.5 6v5.5c0 4.6 3.2 8.4 7.5 9.5 4.3-1.1 7.5-4.9 7.5-9.5V6z"/><path d="m9 12 2 2 4-4"/></svg>Política de uso de dados</a></li>
       </ul>
@@ -343,8 +349,9 @@ footer{background:var(--foot-bg);color:var(--branco);padding-inline:16px;padding
   }, true);
 })();
 /* Um WhatsApp oficial, com uma mensagem própria para cada assunto. */
-const WHATSAPP_CASA3D = "553330823168";
+const WHATSAPP_CASA3D = "5533991029980";
 const SETORES = {             // chave = classe do botão
+  atendimento:  { msg: "gostaria de atendimento." },
   filamentos:   { msg: "quero comprar *Filamentos & Resinas*. Material e cor:" },
   impressoras:  { msg: "tenho interesse em *Impressoras 3D*. Vou usar para:" },
   outros:       { msg: "gostaria de informações sobre:" },

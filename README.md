@@ -19,6 +19,7 @@ O mascote oficial da Casa 3D é o **BERIGUDIGO**, um ornitorrinco laranja. Use s
 | `index.html` | A página inteira: HTML, CSS e JS num arquivo só, sem build. |
 | `natal-berigudigo-2026-v2.webp` | A mesma arte da hero de Natal do site principal, no banner antes do mapa. |
 | `icons/*.webp` | Ícones 3D dos botões, 132 px (3× o tamanho exibido de 44 px), 8–13 KB cada. |
+| `icons/atendimento.png` | Ícone de atendimento fornecido pela Casa 3D. |
 
 Ícones por botão: Feira Maker → `feira-maker.webp`, Filamentos & Resinas → `filamentos.webp`, Encomendas 3D → `encomendas.webp`, Impressoras 3D → `impressoras.webp`, Treinamentos & Suporte → `treinamentos.webp`, Visitas Mediadas → `berigudigo.webp`, Outros → `outros.webp`.
 
@@ -37,13 +38,14 @@ O roteamento fica no `<script>` do fim do `index.html`, nas constantes `WHATSAPP
 
 | Botão | Destino |
 |---|---|
+| Atendimento (primeiro botão) | WhatsApp oficial (33) 99102-9980 |
 | Noite Gamer Awards | Ingressos na Sympla |
 | Feira Maker de Natal (destaque, borda verde) | https://casa3d.online/eventos/feira-maker-natal-solidario-2026 |
-| Filamentos & Resinas, Impressoras 3D, Outros | WhatsApp oficial (33) 3082-3168, com assunto específico |
-| Encomendas 3D | WhatsApp oficial (33) 3082-3168, com pedido de orçamento |
-| Treinamentos & Suporte | WhatsApp oficial (33) 3082-3168, com assunto específico |
+| Filamentos & Resinas, Impressoras 3D, Outros | WhatsApp oficial (33) 99102-9980, com assunto específico |
+| Encomendas 3D | WhatsApp oficial (33) 99102-9980, com pedido de orçamento |
+| Treinamentos & Suporte | WhatsApp oficial (33) 99102-9980, com assunto específico |
 | Visitas Mediadas (contorno, institucional) | https://casa3d.online/visitas-mediadas |
-| Rodapé | WhatsApp (33) 3082-3168, contatocasa3d@casa3d.online e Política de uso de dados (casa3d.online/privacidade) |
+| Rodapé | WhatsApp (33) 99102-9980, contatocasa3d@casa3d.online e Política de uso de dados (casa3d.online/privacidade) |
 | Links do topo | Site, Loja Maker, Blog, Podcast |
 | Seção Como chegar | Mapa do Google (Rua Dom Pedro II, 348) e botão Abrir no Google Maps |
 
