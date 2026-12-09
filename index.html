@@ -170,7 +170,7 @@ footer{background:var(--foot-bg);color:var(--branco);padding-inline:16px;padding
     </header>
 
     <nav class="links" aria-label="Fale com a Casa 3D">
-      <a class="btn atendimento" href="https://wa.me/5533991029980?text=Ol%C3%A1%20Casa3D%21%20Vim%20do%20Instagram%20e%20gostaria%20de%20atendimento.">
+      <a class="btn atendimento" href="https://wa.me/5533991029980?text=Ol%C3%A1%20Casa%203D%21%20Vim%20do%20site%20de%20links.%20Gostaria%20de%20saber%20mais%20sobre%20o%20produto%20de%20voc%C3%AAs.%20Podemos%20conversar%3F">
         <img class="ic3d" src="icons/atendimento.png" alt="" width="44" height="44" loading="eager" decoding="async">
         <span class="lbl">Atendimento</span>
       </a>
@@ -351,7 +351,7 @@ footer{background:var(--foot-bg);color:var(--branco);padding-inline:16px;padding
 /* Um WhatsApp oficial, com uma mensagem própria para cada assunto. */
 const WHATSAPP_CASA3D = "5533991029980";
 const SETORES = {             // chave = classe do botão
-  atendimento:  { msg: "gostaria de atendimento." },
+  atendimento:  { msg: "Olá Casa 3D! Vim do site de links. Gostaria de saber mais sobre o produto de vocês. Podemos conversar?" },
   filamentos:   { msg: "quero comprar *Filamentos & Resinas*. Material e cor:" },
   impressoras:  { msg: "tenho interesse em *Impressoras 3D*. Vou usar para:" },
   outros:       { msg: "gostaria de informações sobre:" },
@@ -372,7 +372,7 @@ document.querySelectorAll("nav.links .btn").forEach(a => {
   const setor = Object.keys(SETORES).find(k => a.classList.contains(k));
   if (!setor) return;
   const { msg } = SETORES[setor];
-  a.href = wa(WHATSAPP_CASA3D, abertura + msg + " ");
+  a.href = wa(WHATSAPP_CASA3D, setor === "atendimento" ? msg : abertura + msg + " ");
 });
 document.querySelectorAll("[data-whatsapp]").forEach(a => {
   a.href = wa(WHATSAPP_CASA3D, abertura + "gostaria de informações!");

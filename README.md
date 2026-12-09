@@ -38,7 +38,7 @@ O roteamento fica no `<script>` do fim do `index.html`, nas constantes `WHATSAPP
 
 | Botão | Destino |
 |---|---|
-| Atendimento (primeiro botão) | WhatsApp oficial (33) 99102-9980 |
+| Atendimento (primeiro botão) | WhatsApp oficial (33) 99102-9980, com mensagem fixa "Vim do site de links" |
 | Noite Gamer Awards | Ingressos na Sympla |
 | Feira Maker de Natal (destaque, borda verde) | https://casa3d.online/eventos/feira-maker-natal-solidario-2026 |
 | Filamentos & Resinas, Impressoras 3D, Outros | WhatsApp oficial (33) 99102-9980, com assunto específico |
