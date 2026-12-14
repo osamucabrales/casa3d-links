@@ -68,7 +68,16 @@ nav.links{width:100%;display:flex;flex-direction:column;gap:14px}
 .btn.outros{--b:var(--branco);--t:var(--preto)}
 /* Campanhas: mesmo componente, um nível acima — mais alto, com linha de apoio */
 .btn.evento{--b:var(--preto);min-height:72px;border:2px solid var(--c)}
-.btn.evento.natal{--c:var(--verde);--t:var(--verde)}
+.btn.evento.natal{--c:var(--verde);--t:var(--verde);position:relative}
+.btn.evento.natal::after{
+  content:"";position:absolute;inset:-2px;border-radius:inherit;pointer-events:none;
+  box-shadow:0 0 6px var(--c),0 0 17px color-mix(in srgb,var(--c) 60%,transparent),inset 0 0 10px color-mix(in srgb,var(--c) 35%,transparent);
+  opacity:.82;
+}
+@media (prefers-reduced-motion:no-preference){
+  .btn.evento.natal:not(:hover):not(:focus-visible)::after{animation:feira-brilho 2.6s ease-in-out infinite}
+}
+@keyframes feira-brilho{0%,100%{opacity:.48}50%{opacity:1}}
 .btn.evento .lbl{font-family:var(--f-display);font-weight:700;font-size:clamp(15px,4.3vw,18px);letter-spacing:.04em;text-transform:uppercase}
 .btn.evento .txt{padding-right:12px}
 .btn.evento .sub{color:var(--branco)}
